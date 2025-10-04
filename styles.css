@@ -1,23 +1,39 @@
 * { box-sizing: border-box; }
-body { font-family: Arial, Helvetica, sans-serif; background: #f3f4f6; color: #111; padding: 20px; }
-.container { max-width: 720px; margin: 0 auto; }
-.controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom: 12px; }
-.controls label { font-size:14px; }
-.controls input { width:64px; padding:4px; }
-#board { border: 4px solid #333; background: linear-gradient(#e9ecef,#dfe6ee); display: grid; gap:2px; padding:6px; }
-.cell { width:32px; height:32px; background:#b0bec5; display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none; font-weight:700; }
-.cell.revealed { background:#e0e6ea; cursor:default; }
-.cell.flagged { background:#ffeb3b; }
-.cell.mine { background:#f44336; color:white; }
-.cell.number-1 { color: #1976d2; }
-.cell.number-2 { color: #388e3c; }
-.cell.number-3 { color: #d32f2f; }
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg,#eef2f7,#f8fafc); color: #111; padding: 28px 18px; }
+.container { max-width: 780px; margin: 0 auto; text-align: center; }
+.container h1 { margin-bottom: 14px; font-weight:700; letter-spacing:0.2px; }
+.controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 14px; background: #fff; padding:10px 12px; border-radius:10px; box-shadow: 0 2px 8px rgba(20,30,40,0.06); width:100%; }
+.controls label { font-size:14px; color:#333; }
+.controls input { width:72px; padding:6px 8px; border:1px solid #d1d5db; border-radius:6px; }
+.left-controls { display:flex; gap:10px; align-items:center; }
+.right-controls { display:flex; gap:10px; align-items:center; justify-content:flex-end; min-width:160px; }
+.btn-reset { font-size:15px; padding:8px 12px; border-radius:8px; border: none; background: #fff; cursor:pointer; box-shadow: 0 1px 4px rgba(16,24,40,0.06); transition: transform .08s ease, box-shadow .08s ease, background .12s ease; min-width:92px; }
+.btn-reset.start { background:#fff; color:#111 }
+.btn-reset.in-progress { background:#fff59d; color:#111 }
+.btn-reset.win { background:#4caf50; color:#fff }
+.btn-reset.lose { background:#ef5350; color:#fff }
+.btn-reset:active { transform: translateY(1px); }
+.status { display:flex; gap:12px; align-items:center; font-weight:700; color:#111; }
+#mineCount, #timer { background:#111; color:#fff; padding:6px 10px; border-radius:6px; font-family: 'Courier New', monospace; }
+
+#board { margin: 12px auto 0; border-radius:8px; background: linear-gradient(#dfe7ef,#ecf2f8); display: grid; gap:6px; padding:10px; width: fit-content; box-shadow: 0 6px 20px rgba(20,30,40,0.06); }
+.cell { width:36px; height:36px; background:#cfd8dc; display:flex; align-items:center; justify-content:center; cursor:pointer; user-select:none; font-weight:700; border-radius:6px; transition: background .08s linear, transform .06s linear; box-shadow: inset 0 -2px 0 rgba(255,255,255,0.15); }
+.cell:hover { transform: translateY(-1px); }
+.cell.revealed { background:#f8fafc; cursor:default; box-shadow:none; transform:none; }
+.cell.flagged { background:#fff59d; }
+.cell.mine { background:#ef5350; color:white; }
+.cell.number-1 { color: #1e88e5; }
+.cell.number-2 { color: #43a047; }
+.cell.number-3 { color: #e53935; }
 .cell.number-4 { color: #7b1fa2; }
-.cell.number-5 { color: #3e2723; }
-.cell.number-6 { color: #0097a7; }
-.cell.number-7 { color: #000; }
+.cell.number-5 { color: #5d4037; }
+.cell.number-6 { color: #00838f; }
+.cell.number-7 { color: #212121; }
 .cell.number-8 { color: #555; }
-.hint { margin-top:12px; font-size:13px; color:#444; }
-.status { margin-left: auto; display:flex; gap:12px; align-items:center; }
-#mineCount, #timer { font-weight:700; }
-@media (max-width:480px){ .cell{ width:28px; height:28px; font-size:12px } }
+.hint { margin-top:12px; font-size:13px; color:#556; }
+
+@media (max-width:560px){
+	.cell{ width:30px; height:30px; font-size:13px }
+	.controls { flex-direction:column; align-items:stretch; gap:8px }
+	.left-controls { justify-content:center }
+}

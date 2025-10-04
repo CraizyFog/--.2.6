@@ -11,13 +11,18 @@
     <h1>Сапер (jQuery)</h1>
 
     <div class="controls">
-      <label>Рядки: <input id="rows" type="number" value="9" min="5" max="30"></label>
-      <label>Стовпці: <input id="cols" type="number" value="9" min="5" max="30"></label>
-      <label>Мін: <input id="mines" type="number" value="10" min="1" max="667"></label>
-      <button id="newGame">Нова гра</button>
-      <div class="status">
-        <span id="mineCount">Мін: 0</span>
-        <span id="timer">Час: 0</span>
+      <div class="left-controls">
+        <label>Рядки: <input id="rows" type="number" value="9" min="5" max="30"></label>
+        <label>Стовпці: <input id="cols" type="number" value="9" min="5" max="30"></label>
+        <label>Мін: <input id="mines" type="number" value="10" min="1" max="667"></label>
+      </div>
+
+      <div class="right-controls">
+        <div class="status">
+          <span id="mineCount">Мін: 0</span>
+          <span id="timer">Час: 0</span>
+        </div>
+  <button id="newGame" class="btn-reset" title="Нова гра">Нова гра</button>
       </div>
     </div>
 
