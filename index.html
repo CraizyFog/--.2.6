@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Сапер — jQuery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Сапер (jQuery)</h1>
+
+    <div class="controls">
+      <label>Рядки: <input id="rows" type="number" value="9" min="5" max="30"></label>
+      <label>Стовпці: <input id="cols" type="number" value="9" min="5" max="30"></label>
+      <label>Мін: <input id="mines" type="number" value="10" min="1" max="667"></label>
+      <button id="newGame">Нова гра</button>
+      <div class="status">
+        <span id="mineCount">Мін: 0</span>
+        <span id="timer">Час: 0</span>
+      </div>
+    </div>
+
+    <div id="board"></div>
+
+    <p class="hint">Лівий клік — відкрити клітинку; правий клік — поставити/зняти прапорець.</p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
